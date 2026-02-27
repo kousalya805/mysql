@@ -1,0 +1,80 @@
+CREATE DATABASE employee;
+USE employee;
+CREATE TABLE employee (
+    eid INT AUTO_INCREMENT PRIMARY KEY,
+    fname VARCHAR(50) NOT NULL,
+    lname VARCHAR(50) NOT NULL,
+    age INT,
+    salary INT,
+    dept VARCHAR(20),
+    doj DATE
+);
+INSERT INTO employee (fname, lname, age, salary, dept, doj)
+VALUES
+('kousalya', 'Kumari', 200, 25000, 'HR', '2024-01-10'),
+('Sita', 'Reddy', 28, 30000, 'IT', '2023-06-15'),
+('koushik', 'Sharma', 35, 40000, 'Admin', '2022-03-20');
+select * from employee;
+select concat(fname,lname),age from employee;
+select concat(fname,lname),salary from employee;
+select concat(fname,lname),dept from employee;
+select concat(fname,lname),doj from employee;
+
+
+
+
+
+
+
+CREATE DATABASE patients;
+USE patients;
+CREATE TABLE Patients (
+    PID INT PRIMARY KEY AUTO_INCREMENT,
+    FName VARCHAR(50) NOT NULL,
+    LName VARCHAR(50) NOT NULL,
+    age VARCHAR(50) NOT NULL,
+    BloodGroup VARCHAR(5),
+    RD DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO Patients (FName, LName, age,DOB, BloodGroup) VALUES
+('yaguva', 'kousalya', '1985-06-15', 'O+'),
+('perla', 'yallamma', '1992-09-23', 'A+'),
+('chintha', 'mokshitha', '1978-12-05', 'B+'),
+('cham', 'dharani', '2000-03-18', 'AB-'),
+('vena', 'bhargavi', '1965-11-30', 'O-'),
+('yarra', 'charitha', '1998-04-12', 'A-');
+select * from patients;
+select BloodGroup from patients group by BloodGroup;
+select BloodGroup from patients group by BloodGroup having avg(age)>45;
+
+
+
+
+
+
+
+
+
+CREATE DATABASE patientss;
+USE patientss;
+CREATE TABLE Patientss (
+    PID INT PRIMARY KEY AUTO_INCREMENT,
+    FName VARCHAR(50) NOT NULL,
+    LName VARCHAR(50) NOT NULL,
+    age VARCHAR(50) NOT NULL,
+    BloodGroup VARCHAR(5),
+    RD DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO Patientss (FName, LName, age, BloodGroup) VALUES
+('yaguva', 'kousalya', '41', 'O+'),
+('perla', 'yallamma', '33', 'A+'),
+('chintha', 'mokshitha', '48', 'B+'),
+('cham', 'dharani', '25', 'AB-'),
+('vena', 'bhargavi', '60', 'O-'),
+('yarra', 'charitha', '28', 'A-');
+select * from patientss;
+select BloodGroup from patientss group by BloodGroup;
+select BloodGroup from patientss group by BloodGroup having avg(age)>45;
+select BloodGroup,count(*)as 'count' from patientss group by BloodGroup;
+select dep
+
